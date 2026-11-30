@@ -802,3 +802,15 @@ Co occurence matrix
 ![1_PsinfJ2wfJ7DCijtwv7KVw](images/2026-11-18-1-psinfj2wfj7dcijtwv7kvw-wptv.webp)
 ![Khcoder_net_e](images/2026-11-18-khcoder-net-e-6k6y.webp)
 ![Keyword-co-occurrence-matrix-This-figure-shows-the-co-occurrence-matrix-of-keywords](images/2026-11-18-keyword-co-occurrence-matrix-this-figure-exeo.webp)
+
+## 2026-11-30
+#conference #Research #theory
+
+Research in art and design - Conference 30/11/2026 ECAL
+
+a systematic reasearch to specific questions
+
+collection and processing of info wich uses techniques based on scientific principles and aims to answer specific question and or increase knowledge
+
+research in art and design
+-aim and scope

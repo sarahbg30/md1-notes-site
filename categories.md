@@ -14,7 +14,7 @@
 #PattiSmith #RafaëlRozendaal #RifkeSadleir #WendyChun #DouglasEdricStanley #MariannaColella
 
 ## Techniques
-#CreativeCode #VJing #Live #installation #Website #Figma #DesigningQuestions #Methodology
+#CreativeCode #VJing #Live #installation #Website #Figma #DesigningQuestions #Methodology #Research
 
 ## Themes
 #AlterEgo #Anonymity #Affiliation #Body #Boundaries #CulturalInteractiveObject #DayNightDreams

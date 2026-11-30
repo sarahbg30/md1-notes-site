@@ -840,3 +840,5 @@ homogénéisation - were all using smoothing logics
 
 Book - Thinking fast and slow, Kahneman
 intuition vs rational
+
+when vector drawing becomes automatic a whole area of creativity disappears

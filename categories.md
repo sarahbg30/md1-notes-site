@@ -11,7 +11,7 @@
 ## People
 #AdamHudec #AndreOurednik #CyprienGaillard #DanielleBrathwaiteShirley #GwenolaWagon
 #JamesBridle #JoelVacheron #LauraFerrarello #LiseMendes #Mariana #MoritzKoenig
-#PattiSmith #RafaëlRozendaal #RifkeSadleir #WendyChun #DouglasEdricStanley #MariannaColella #Alice-Savoie #Maxwell-Ashford
+#PattiSmith #RafaëlRozendaal #RifkeSadleir #WendyChun #DouglasEdricStanley #MariannaColella #Alice-Savoie #Maxwell-Ashford #Jonas-Berthod
 
 ## Techniques
 #CreativeCode #VJing #Live #installation #Website #Figma #DesigningQuestions #Methodology #Research

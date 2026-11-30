@@ -804,9 +804,10 @@ Co occurence matrix
 ![Keyword-co-occurrence-matrix-This-figure-shows-the-co-occurrence-matrix-of-keywords](images/2026-11-18-keyword-co-occurrence-matrix-this-figure-exeo.webp)
 
 ## 2026-11-30
-#conference #Research #theory
+#conference #Research #theory #Jonas-Berthod
 
 Research in art and design - Conference 30/11/2026 ECAL 9AM
+Jonas Berthod
 
 a systematic reasearch to specific questions
 

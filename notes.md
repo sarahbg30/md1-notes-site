@@ -862,3 +862,8 @@ myth of solitary genius
 but we didnt invent the systems we inherited the alphabet and were more the caretakers of these systems
 
 The robot - help us in our craft
+
+## 2026-11-30
+#conference #Training-to-research #ECAL
+
+shredding electronic waste

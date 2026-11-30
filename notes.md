@@ -847,8 +847,10 @@ The mathematics - the bezier curve is a way to describe a shape with an equation
 what if we chose another way to  describe the shape - with for instance combined circles 
 Fourier spectrum, frequencies
 Triangles of constant width, uncleaned shapes
+sampling and mixing
 
-The stroke
+The stroke - Kai Bernau - bezier has no friction, explore digital typee and when we lost this friction
+
 The surface
 The collective - style is more a kind of collective hallucination
 The robot - help us in our craft

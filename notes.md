@@ -901,3 +901,10 @@ taste, perception, desire, views,
 references
 Integrated Wind Turbines
 Extinction Rebellion
+Forensic Architecture
+Mika Rottenberg - Cosmic Generator
+Olafur Eliasson - The weather project
+Bambi effect
+
+you need to try to change your perception
+desire disgust

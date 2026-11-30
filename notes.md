@@ -806,7 +806,7 @@ Co occurence matrix
 ## 2026-11-30
 #conference #Research #theory
 
-Research in art and design - Conference 30/11/2026 ECAL
+Research in art and design - Conference 30/11/2026 ECAL 9AM
 
 a systematic reasearch to specific questions
 
@@ -814,3 +814,8 @@ collection and processing of info wich uses techniques based on scientific princ
 
 research in art and design
 -aim and scope
+
+images of power and power
+fascit typographies and architecture
+
+foam furitures soft and strong

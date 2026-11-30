@@ -864,9 +864,9 @@ but we didnt invent the systems we inherited the alphabet and were more the care
 The robot - help us in our craft
 
 ## 2026-11-30
-#conference #Training-to-research #ECAL
+#conference #Training-to-research #ECAL #Maxwell-Ashford
 
-Research in art and design - Conference 30/11/2026 ECAL 11AM
+Research in art and design - Conference 30/11/2026 ECAL 11AM Maxwell Ashford
 
 ##extraction and waste
 - shredding electronic waste
@@ -882,3 +882,9 @@ Research in art and design - Conference 30/11/2026 ECAL 11AM
 - Book - Plastic. Remaking our world.
 
 ![Plastic(https://shop.design-museum.de/en/products/plastik-die-welt-neu-denken?srsltid=AY6E963vOaCWSBvwrqyGglAqCSoEP-X-rc4maP72oODHnldIjqy1yQOt&_su_rec=xU-s_RAONFq0NEKO-kTj5QXAfHgq-KaPqHyOi7e6IMM0xPaLKOHU3_yfagjhSz_1-iLm-sfBT35ITjtNjQuPTSyXaSx_MwKOn2bFbOFHHaqKAL9TNnrn5MdJaeZMAulRUd9owyn0s1lA_MSolPXOr8EG6QB7X21Qs30qFl4-wqNvhTIrJ5hNCeL4pHFhLM1e8O2GIF1KQEZijdWnggNeyl4NP5TnU8RckVqHDWMYCDNBXcUo_bKVMk1YVoKVYw8sp_0utOLHWuLzATT09JdvWd-6nPAQ0r2CvZXFJUWBJKT2qbkYVe98xsvcbT-bYD1RzTd3sBQujGzUoabmY3g&_su_rec_id=c4cb5af4-2cdf-4358-93ac-c05f54270c29-1796034908)](images/2026-11-30-img-0380-ktq9.webp)
+
+Books
+
+The climate book by Greta Thunberg
+The worlds most polluted river
+Cradle to cradle

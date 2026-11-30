@@ -857,5 +857,8 @@ Archimede calculate the surface of the circle with squares, the line is an illus
 find something more close to real with light and shadow, japanese concept of Ma, interval, gap, silence between the notes
 emerging by cutting Bouba Kiki effect 
 
-The collective - style is more a kind of collective hallucination
+The collective - Radim Pesko - style is more a kind of collective hallucination
+myth of solitary genius
+but we didnt invent the systems we inherited the alphabet and were more the caretakers of these systems
+
 The robot - help us in our craft

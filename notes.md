@@ -868,6 +868,10 @@ The robot - help us in our craft
 
 Research in art and design - Conference 30/11/2026 ECAL 11AM
 
+extraction and waste
 - shredding electronic waste
 - fractions and processing
 - plastics
+- illegal waste streams interpol 
+- producer responsability take account for the waste which comes from this legal text Circular economy action plan
+- zombie batteries cause explosion

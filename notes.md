@@ -868,7 +868,7 @@ The robot - help us in our craft
 
 Research in art and design - Conference 30/11/2026 ECAL 11AM
 
-extraction and waste
+##extraction and waste
 - shredding electronic waste
 - fractions and processing
 - plastics
@@ -877,6 +877,6 @@ extraction and waste
 - zombie batteries cause explosion
 - dissassemble iphone they use machines
 
-practical project
+##practical project
 - shoe that could be disssambled robotically
--
+- Book - Plastic. Remaking our world.

@@ -842,3 +842,13 @@ Book - Thinking fast and slow, Kahneman
 intuition vs rational
 
 when vector drawing becomes automatic a whole area of creativity disappears
+
+The mathematics - the bezier curve is a way to describe a shape with an equation
+what if we chose another way to  describe the shape - with for instance combined circles 
+Fourier spectrum, frequencies
+Triangles of constant width, uncleaned shapes
+
+The stroke
+The surface
+The collective - style is more a kind of collective hallucination
+The robot - help us in our craft

@@ -889,3 +889,14 @@ Books
 The climate book by Greta Thunberg
 The worlds most polluted river
 Cradle to cradle
+
+## 2026-11-30
+#Maxwell-Ashford
+
+30/11/2026 1:30PM
+
+perception
+taste, perception, desire, views,
+
+references
+Integrated Wind Turbines

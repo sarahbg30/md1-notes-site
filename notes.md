@@ -875,3 +875,8 @@ extraction and waste
 - illegal waste streams interpol 
 - producer responsability take account for the waste which comes from this legal text Circular economy action plan
 - zombie batteries cause explosion
+- dissassemble iphone they use machines
+
+practical project
+- shoe that could be disssambled robotically
+-

@@ -866,4 +866,8 @@ The robot - help us in our craft
 ## 2026-11-30
 #conference #Training-to-research #ECAL
 
-shredding electronic waste
+Research in art and design - Conference 30/11/2026 ECAL 11AM
+
+- shredding electronic waste
+- fractions and processing
+- plastics

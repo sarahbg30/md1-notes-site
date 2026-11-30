@@ -850,7 +850,12 @@ Triangles of constant width, uncleaned shapes
 sampling and mixing
 
 The stroke - Kai Bernau - bezier has no friction, explore digital typee and when we lost this friction
+methods for line drawing - visualize black and white shapes
 
-The surface
+The surface - Mathieu Cortat-Rollert
+Archimede calculate the surface of the circle with squares, the line is an illusion because it's absract and comes from mathematics 
+find something more close to real with light and shadow, japanese concept of Ma, interval, gap, silence between the notes
+emerging by cutting Bouba Kiki effect 
+
 The collective - style is more a kind of collective hallucination
 The robot - help us in our craft

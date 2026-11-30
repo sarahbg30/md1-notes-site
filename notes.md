@@ -826,3 +826,17 @@ foam furitures soft and strong
 Research in art and design - Conference 30/11/2026 ECAL 9.45AM
 Alice Savoie, Beyond Bézier
 typography
+
+tension betweeen intent an the tool (mechanism you use)
+
+Bezier curves : the mathematics behind fonts 
+
+vector drawing 
+Pierre Bezier from Renault invented them
+-had somrthing to do also with memory omtimization on computers
+
+organic and nervous is fighting against the softwares
+homogénéisation - were all using smoothing logics
+
+Book - Thinking fast and slow, Kahneman
+intuition vs rational

@@ -1015,3 +1015,21 @@ Agri-foodd production
 Automatisation Factory Workers
 BLTL Tubercul labs
 Fake interviews
+
+## 2026-12-01
+#DesigningQuestions #thesis
+
+- Nico 
+Stockastic
+technology uncertainty
+get lost
+autoethnography narrative mythologic fiction
+Met a new kind of machine
+2 months internship in japan
+aporia- dead end
+i tried to simulate uncertainty
+some places scans
+negentropic machine
+omikuji- intersection of machines and uncertainty
+escape the machine in me
+i have to be a machine differently

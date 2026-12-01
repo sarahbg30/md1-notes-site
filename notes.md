@@ -1054,3 +1054,13 @@ questionnaire
 interview
 reddit discussions
 state of the art
+
+## 2026-12-01
+#thesis
+
+- Anthony
+Technology life
+Book - A contre emploi - Smartphones Nicolas Nova
+Building your own computer
+
+![IMG_0414](images/2026-12-01-img-0414-ewrj.jpg)

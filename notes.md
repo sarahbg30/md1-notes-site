@@ -934,3 +934,25 @@ Infography
 
 Culture loop by Stuart Hall
 ![IMG_0396](images/2026-12-01-img-0396-mdux.jpg)
+
+## 2026-12-01
+#JoelVacheron
+
+FWD publishes the results of a research-creation entitled Vibrations Forward, led at ECAL/
+HES-SO. The archives of the Swiss magazine Vibrations (1991–2013) served as a starting
+point for exploring how a passion for popular music can be experienced and shared, whilst
+examining the evolution of representation systems and musical cultures in the age of algo-
+rithmic recommendations. The project focused on graphic design, visual arts, and music
+journalism, as well as the production of a publication, FWD: Improvisations sur le magazine
+Vibrations. The eclectic mix of stories and the different rhythms of the layout aim to bring sense of groove to the physicality of printed matter. This publication was produced in con-
+junction with the group exhibition, FWD: Improvisations, which was held at CIRCUIT Centre
+d’art contemporain in Lausanne. Inspired by the jazz tradition, the exhibition explored cura-
+torship as a form of improvisation, presenting a selection of mainly black-and-white works
+that come together to form a vibrational ensemble of rhythms. Both projects provide an
+opportunity to explore how the world can be seen and (re)invented through popular music.
+Olympe Boutaghane is a graphic designer and teaching assistant at ECAL/HES-SO since 2024. She co-founded OOF.
+FICE studio in 2025 with Flaurant Kadrija and Océane Pasteur. In her practice, she follows a practice-based approach,
+using graphic design as a means of critically thinking about social, cultural and political issues.
+Joël Vacheron holds a PhD in social sciences and teaches cultural studies at ECAL/HES-SO. As a researcher, he has
+helped with many academic, editorial or curatorial projects, and is the author of Cosmovisions: Une étude visuelle
+des fondements coloniaux de l’exploration spatiale (2025).

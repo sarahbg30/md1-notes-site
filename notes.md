@@ -1004,3 +1004,14 @@ case studies and user testing
 the brain as a graphics engine
 rewarding challenge
 the gaze dilemma
+
+## 2026-12-01
+#thesis #DesigningQuestions
+
+- Lisa Giraud
+Potatoes Factory 
+Speculation fiction
+Agri-foodd production 
+Automatisation Factory Workers
+BLTL Tubercul labs
+Fake interviews

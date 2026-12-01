@@ -1064,3 +1064,8 @@ Book - A contre emploi - Smartphones Nicolas Nova
 Building your own computer
 
 ![IMG_0414](images/2026-12-01-img-0414-ewrj.jpg)
+
+## 2026-12-01
+#InnerQuest
+
+![IMG_0412](images/2026-12-01-img-0412-ea7r.jpg)

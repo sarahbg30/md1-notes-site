@@ -936,7 +936,7 @@ Culture loop by Stuart Hall
 ![IMG_0396](images/2026-12-01-img-0396-mdux.jpg)
 
 ## 2026-12-01
-#JoelVacheron
+#JoelVacheron #conference #music #GraphicDesign #OlympeBouthagane
 
 FWD publishes the results of a research-creation entitled Vibrations Forward, led at ECAL/
 HES-SO. The archives of the Swiss magazine Vibrations (1991–2013) served as a starting

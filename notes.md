@@ -969,7 +969,7 @@ Ilya Bazhanov
 People were forced to move to find safety - Prague Berlin Paris Belgrad
 
 ## 2026-12-01
-#conference
+#conference #IlyaBazhanov
 
 Research in art and design - Conference 01/12/2026 ECAL 11h
 
@@ -977,4 +977,5 @@ Cyrillic Typography in Exile: Archival Research, Identity and Type Design
 Ilya Bazhanov
 
 1920 Bolshevik took the power and civil war
-People were forced to move to find safety - Prague Berlin
+People were forced to move to find safety - Prague Berlin Paris Belgrade
+they had very various political and social bg

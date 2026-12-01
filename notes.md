@@ -909,10 +909,12 @@ Bambi effect
 you need to try to change your perception
 desire disgust
 
-## 2026-11-30
+## 2026-12-01
 #conference
 
-Research in art and design - Conference 30/11/2026 ECAL 9h30
+Research in art and design - Conference 01/12/2026 ECAL 9h30
 
 Joël Vacheron, Vibrations forward
 Olympe Bouthagane
+
+Katherine McKittrick - objectivity of science

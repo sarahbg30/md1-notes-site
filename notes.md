@@ -991,3 +991,16 @@ Kandinsky Library Centre Pompidou Paris, tried to find who created the cyrillic 
 
 Revival typeface 
 ![IMG_0401](images/2026-12-01-img-0401-p5un.jpg)
+
+## 2026-12-01
+#thesis #DesigningQuestions
+
+- Luca
+
+imagination as a graphics engine
+sound over vision reshape how player perceives a virtual environnement 
+methodology 
+case studies and user testing
+the brain as a graphics engine
+rewarding challenge
+the gaze dilemma

@@ -979,3 +979,12 @@ Ilya Bazhanov
 1920 Bolshevik took the power and civil war
 People were forced to move to find safety - Prague Berlin Paris Belgrade
 they had very various political and social bg
+
+## 2026-12-01
+#conference
+
+Tamizdat - Emigrate books
+Sorbonne, institut d'études slaves 
+Hand drawn typos - due to the fact font types were not always available
+
+Kandinsky Library Centre Pompidou Paris, tried to find who created the cyrillic fonts

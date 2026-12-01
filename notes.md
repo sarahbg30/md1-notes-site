@@ -1065,6 +1065,8 @@ Building your own computer
 
 ![IMG_0414](images/2026-12-01-img-0414-ewrj.jpg)
 
+take time to test and practice
+
 ## 2026-12-01
 #InnerQuest
 

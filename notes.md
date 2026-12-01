@@ -910,7 +910,7 @@ you need to try to change your perception
 desire disgust
 
 ## 2026-12-01
-#conference #JoelVacheron #music
+#JoelVacheron #conference #music
 
 Research in art and design - Conference 01/12/2026 ECAL 9h30
 
@@ -921,3 +921,6 @@ Katherine McKittrick - objectivity of science
 
 vibrations - music magazine from 1991 until 2013 from Pierre-Jean Crittin and Elisabeth Stoudmann
 innovative in terms of editorial decisions and artistic direction
+
+interest in many alt scenes Senegalese, Algerian, Swiss, Creole and genres hip hop blues jazz pop electronic like Bjørk
+jounalists were doing reportages

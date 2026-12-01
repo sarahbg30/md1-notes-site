@@ -908,3 +908,8 @@ Bambi effect
 
 you need to try to change your perception
 desire disgust
+
+## 2026-11-30
+#conference
+
+Joël Vacheron, Vibrations forward

@@ -1044,3 +1044,13 @@ psychology and design
 addiction by design (gambling)
 Scarcity cues and social Proof to FoMO
 addiction cycle
+
+## 2026-12-01
+#thesis
+
+- Ariadne
+Making room for boredom
+questionnaire
+interview
+reddit discussions
+state of the art

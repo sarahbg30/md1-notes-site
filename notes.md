@@ -926,7 +926,7 @@ interest in many alt scenes Senegalese, Algerian, Swiss, Creole and genres hip h
 jounalists were doing reportages
 
 ## 2026-12-01
-#JoelVacheron
+#JoelVacheron #conference #music #GraphicDesign #OlympeBouthagane
 
 Joël worked for the blog and with edition. This research proposes that the transversal nature of Vibrations magazine's editorial and visual identity presupposes musical experiences that have become familiar to Generation Z. The study of its editorial content will be approached through the concepts of musical creolisation and/or genre fluidity.
 

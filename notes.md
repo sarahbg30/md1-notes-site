@@ -910,7 +910,7 @@ you need to try to change your perception
 desire disgust
 
 ## 2026-12-01
-#JoelVacheron #conference #music #GraphicDesign
+#JoelVacheron #conference #music #GraphicDesign #OlympeBouthagane
 
 Research in art and design - Conference 01/12/2026 ECAL 9h30
 

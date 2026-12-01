@@ -23,7 +23,7 @@
 #Ritual #Spaces #y2k #theory #travel
 
 ## Media
-#book #video #music #Games #are.na #board #conference #festivals #Robots #ascii
+#book #video #music #Games #are.na #board #conference #festivals #Robots #ascii #GraphicDesign
 
 ## Workshops
 #Workshop #FromPlayToPrevention #ECAL

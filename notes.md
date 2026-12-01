@@ -893,7 +893,7 @@ Cradle to cradle
 ## 2026-11-30
 #Maxwell-Ashford
 
-30/11/2026 1:30PM
+Research in art and design - Conference 30/11/2026 ECAL 1:30PM
 
 perception
 taste, perception, desire, views,

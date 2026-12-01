@@ -912,4 +912,7 @@ desire disgust
 ## 2026-11-30
 #conference
 
+Research in art and design - Conference 30/11/2026 ECAL 9h30
+
 Joël Vacheron, Vibrations forward
+Olympe Bouthagane

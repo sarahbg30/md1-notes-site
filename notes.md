@@ -931,3 +931,6 @@ jounalists were doing reportages
 Joël worked for the blog and with edition. This research proposes that the transversal nature of Vibrations magazine's editorial and visual identity presupposes musical experiences that have become familiar to Generation Z. The study of its editorial content will be approached through the concepts of musical creolisation and/or genre fluidity.
 
 Infography
+
+Culture loop by Stuart Hall
+![IMG_0396](images/2026-12-01-img-0396-mdux.jpg)

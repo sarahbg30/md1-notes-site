@@ -956,3 +956,14 @@ using graphic design as a means of critically thinking about social, cultural an
 Joël Vacheron holds a PhD in social sciences and teaches cultural studies at ECAL/HES-SO. As a researcher, he has
 helped with many academic, editorial or curatorial projects, and is the author of Cosmovisions: Une étude visuelle
 des fondements coloniaux de l’exploration spatiale (2025).
+
+## 2026-11-30
+#conference #IlyaBazhanov
+
+Research in art and design - Conference 01/12/2026 ECAL 11h
+
+Cyrillic Typography in Exile: Archival Research, Identity and Type Design
+Ilya Bazhanov
+
+1920 Bolshevik took the power and civil war
+People were forced to move to find safety - Prague Berlin Paris Belgrad

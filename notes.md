@@ -988,3 +988,6 @@ Sorbonne, institut d'études slaves
 Hand drawn typos - due to the fact font types were not always available
 
 Kandinsky Library Centre Pompidou Paris, tried to find who created the cyrillic fonts
+
+Revival typeface 
+![IMG_0401](images/2026-12-01-img-0401-p5un.jpg)

@@ -1033,3 +1033,14 @@ negentropic machine
 omikuji- intersection of machines and uncertainty
 escape the machine in me
 i have to be a machine differently
+
+## 2026-12-01
+#DesigningQuestions #thesis
+
+-Kostas
+Chasing Dopamine
+Sneakers raffle
+psychology and design
+addiction by design (gambling)
+Scarcity cues and social Proof to FoMO
+addiction cycle

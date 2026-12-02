@@ -1071,3 +1071,14 @@ take time to test and practice
 #InnerQuest
 
 ![IMG_0412](images/2026-12-01-img-0412-ea7r.jpg)
+
+## 2026-12-02
+#thesis #DesigningQuestions
+
+Try to write something new
+Write a question
+
+Distinguish what you want to do from what you want to understand
+
+I want to design ... a collection of rot, digital rot, physical rot, language rot.
+and through this I want to understand ... our relationship to rot, implying why we perceive disgust, what is our representation of different forms of life, what is dirty what is clean, what is acceptable, what we are willing to let deteriorate, what is our society organizing to counter decay and entropy, the word rot contains different aspects of these questions and allows them to connect.

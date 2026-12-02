@@ -1082,3 +1082,17 @@ Distinguish what you want to do from what you want to understand
 
 I want to design ... a collection of rot, digital rot, physical rot, language rot.
 and through this I want to understand ... our relationship to rot, implying why we perceive disgust, what is our representation of different forms of life, what is dirty what is clean, what is acceptable, what we are willing to let deteriorate, what is our society organizing to counter decay and entropy, the word rot contains different aspects of these questions and allows them to connect.
+
+Why does it matter and to whom ?
+Existing work helps me understand ... the subject is accessible to everyone and involves every living being because we are all going to rot someday.
+What remains unclear is ... (the angle, how I want to position)
+Investigating this matters because ... I want to collect perspectives
+
+- No rot, no cheese, no alcohol (fermentation)
+- Try to think about the end of an object before creating it
+- Cycles
+- Imagine functioning without a brain: post-brain-rot
+- As we age: taste becomes desensitised, we eat rotten food without noticing; the body deteriorates, illnesses
+- The metaphor of the immortal jellyfish
+
+connect to a design project

@@ -13,6 +13,10 @@
   :root { --bg: #161616; --fg: #e8e8e8; --muted: #9a9a9a; --line: #2e2e2e; --hover: #222222; --mark: #5c4e00; color-scheme: dark; }
 }
 [hidden] { display: none !important; }
+.tbl { overflow-x: auto; margin: 4px 0; }
+.tbl table { border-collapse: collapse; white-space: normal; font-size: 14px; line-height: 1.35; }
+.tbl th, .tbl td { border: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: top; min-width: 60px; }
+.tbl th { font-weight: 600; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 var(--font); }
 .wrap { max-width: 980px; margin: 0 auto; padding: 24px 16px; display: grid; grid-template-columns: 200px 1fr; gap: 40px; }
 @media (max-width: 680px) { .wrap { grid-template-columns: 1fr; gap: 24px; } }
@@ -160,6 +164,25 @@ function parse(src) {
 
 /* Mise en forme simple du texte : ![image](images/photo.jpg), [lien](https://…), **gras**, *italique*
    Le HTML écrit dans la note est gardé tel quel : <pre>…</pre>, <style>…</style>, <b>, <span style="…">… */
+// Tableaux Markdown : | a | b |  puis  | --- | :---: |  puis les lignes. Le texte des cases reçoit la mise en forme.
+const isTableSep = l => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(l) && l.includes("-") && (l.includes("|") || /-{3}/.test(l));
+const tableCells = l => l.trim().replace(/^\|/, "").replace(/\|\s*$/, "").split("|").map(c => c.trim());
+function tableize(s) {
+  const lines = s.split("\n"), out = [];
+  for (let i = 0; i < lines.length; i++) {
+    if (lines[i].includes("|") && i + 1 < lines.length && isTableSep(lines[i + 1]) && lines[i + 1].includes("|")) {
+      const head = tableCells(lines[i]);
+      const align = tableCells(lines[i + 1]).map(c => c.startsWith(":") && c.endsWith(":") ? "center" : c.endsWith(":") ? "right" : "");
+      const rows = []; let j = i + 2;
+      while (j < lines.length && lines[j].includes("|") && lines[j].trim()) rows.push(tableCells(lines[j++]));
+      const cell = (tag, c, k) => `<${tag}${align[k] ? ` style="text-align:${align[k]}"` : ""}>${c}</${tag}>`;
+      out.push(`<div class="tbl"><table><thead><tr>${head.map((c, k) => cell("th", c, k)).join("")}</tr></thead><tbody>`
+        + rows.map(r => "<tr>" + head.map((_, k) => cell("td", r[k] ?? "", k)).join("") + "</tr>").join("") + "</tbody></table></div>");
+      i = j - 1;
+    } else out.push(lines[i]);
+  }
+  return out.join("\n");
+}
 function inline(text) {
   const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const md = s => esc(s)
@@ -175,11 +198,11 @@ function inline(text) {
   // Balises HTML seules ; le texte entre elles reçoit la mise en forme
   const tagRe = /<\/?[a-zA-Z][\w-]*(?:\s+[^<>]*)?\/?>/g;
   let out = "", last = 0;
-  const plain = s => { let o = "", l = 0; s.replace(tagRe, (t, i) => { o += md(s.slice(l, i)) + t; l = i + t.length; }); return o + md(s.slice(l)); };
+  const plain = s => { s = tableize(s); let o = "", l = 0; s.replace(tagRe, (t, i) => { o += md(s.slice(l, i)) + t; l = i + t.length; }); return o + md(s.slice(l)); };
   text.replace(blockRe, (b, _n, i) => { out += plain(text.slice(last, i)) + b; last = i + b.length; });
   out += plain(text.slice(last));
   // Pas de ligne vide en plus autour des blocs
-  return out.replace(/\n*(<\/?(?:style|pre|div|p|ul|ol|li|h[1-6]|table|tr|td|th|hr|br)\b[^>]*>)\n?/gi, "$1");
+  return out.replace(/\n*(<\/?(?:style|pre|div|p|ul|ol|li|h[1-6]|table|thead|tbody|tr|td|th|hr|br)\b[^>]*>)\n?/gi, "$1");
 }
 
 /* ---------- Catégories de sujets (categories.md) ----------

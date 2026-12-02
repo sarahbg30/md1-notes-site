@@ -41,6 +41,12 @@ button.link:hover { color: var(--fg); text-decoration: underline; }
 .chips button { all: unset; cursor: pointer; color: var(--muted); }
 .chips button:hover { color: var(--fg); text-decoration: underline; }
 .hint { font-size: 13px; color: var(--muted); margin: 0; }
+/* Barre de mise en forme */
+.fmt { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: -4px; }
+.fmt button { font: inherit; font-size: 13px; color: var(--fg); background: var(--bg); border: 1px solid var(--line); padding: 3px 10px; cursor: pointer; min-width: 34px; }
+.fmt button:hover { border-color: var(--fg); }
+.fmt .b { font-weight: 700; } .fmt .i { font-style: italic; } .fmt .s { text-decoration: line-through; }
+.fmt .mono { font-family: "Courier New", Courier, monospace; }
 .files { font-size: 13px; color: var(--muted); display: grid; gap: 2px; }
 .actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
 .status { font-size: 13px; color: var(--muted); min-height: 1.5em; }
@@ -62,6 +68,7 @@ code { font-size: 13px; }
 
 /* Téléphone : champs en 16px (évite le zoom automatique de l'iPhone), boutons plus faciles à toucher */
 @media (max-width: 680px) {
+  .fmt button { font-size: 15px; padding: 7px 12px; }
   .wrap { padding-top: 16px; }
   input, textarea { font-size: 16px; padding: 8px 10px; }
   textarea { min-height: 200px; }
@@ -102,8 +109,19 @@ code { font-size: 13px; }
     </div>
     <div class="new-topics" id="new-topics" hidden></div>
     <div class="chips" id="known-topics" aria-label="Existing topics"></div>
+    <div class="fmt" id="fmt" role="toolbar" aria-label="Formatting">
+      <button type="button" class="b" data-f="bold" title="Bold  **text**" aria-label="Bold">B</button>
+      <button type="button" class="i" data-f="italic" title="Italic  *text*" aria-label="Italic">I</button>
+      <button type="button" class="s" data-f="strike" title="Strikethrough  &lt;s&gt;text&lt;/s&gt;" aria-label="Strikethrough">S</button>
+      <button type="button" data-f="heading" title="Heading  ### text" aria-label="Heading">H</button>
+      <button type="button" data-f="link" title="Link  [text](https://…)" aria-label="Link">Link</button>
+      <button type="button" data-f="list" title="List  - item" aria-label="List">• List</button>
+      <button type="button" data-f="table" title="Table  | a | b |" aria-label="Table">Table</button>
+      <button type="button" class="mono" data-f="code" title="Code  &lt;code&gt;text&lt;/code&gt;" aria-label="Code">&lt;/&gt;</button>
+      <button type="button" class="mono" data-f="pre" title="Drawing / ASCII  &lt;pre&gt;…&lt;/pre&gt;" aria-label="Drawing block">pre</button>
+    </div>
     <label>Note<textarea id="text" placeholder="Write your note…"></textarea></label>
-    <p class="hint">Links: <code>[title](https://…)</code> · italic: <code>*text*</code> · bold: <code>**text**</code> · heading: <code>### text</code></p>
+    <p class="hint">Select text, then use the buttons above. HTML works too.</p>
     <div class="row">
       <label>Images<input type="file" id="images" accept="image/*" multiple></label>
     </div>
@@ -367,6 +385,62 @@ function renderNewTopics() {
 $("topics").addEventListener("input", renderNewTopics);
 const parseTopics = s => s.split(/[\s,#]+/).filter(Boolean);
 const canonical = topics => [...new Set(parseTopics(topics).map(t => knownTopics.find(k => k.toLowerCase() === t.toLowerCase()) || t))];
+
+/* ---------- Mise en forme : boutons qui écrivent le Markdown autour de la sélection ---------- */
+function replaceText(a, b, str, s2, e2) {
+  const ta = $("text");
+  ta.focus(); ta.setSelectionRange(a, b);
+  let ok = false; try { ok = document.execCommand("insertText", false, str); } catch {}
+  if (!ok || ta.value.slice(a, a + str.length) !== str) ta.setRangeText(str, a, b, "end");
+  ta.setSelectionRange(s2, e2);
+  saveDraft();
+}
+function wrap(before, after, placeholder) {
+  const ta = $("text"), v = ta.value, a = ta.selectionStart, b = ta.selectionEnd, sel = v.slice(a, b);
+  if (v.slice(a - before.length, a) === before && v.slice(b, b + after.length) === after)
+    return replaceText(a - before.length, b + after.length, sel, a - before.length, b - before.length);
+  if (sel.startsWith(before) && sel.endsWith(after) && sel.length >= before.length + after.length) {
+    const inner = sel.slice(before.length, sel.length - after.length);
+    return replaceText(a, b, inner, a, a + inner.length);
+  }
+  const text = sel || placeholder;
+  replaceText(a, b, before + text + after, a + before.length, a + before.length + text.length);
+}
+function prefixLines(prefix) {
+  const ta = $("text"), v = ta.value;
+  const a = v.lastIndexOf("\n", ta.selectionStart - 1) + 1;
+  let b = v.indexOf("\n", ta.selectionEnd - (ta.selectionEnd > ta.selectionStart && v[ta.selectionEnd - 1] === "\n" ? 1 : 0)); if (b < 0) b = v.length;
+  const lines = v.slice(a, b).split("\n");
+  const all = lines.every(l => l.startsWith(prefix));
+  const out = lines.map(l => all ? l.slice(prefix.length) : prefix + l.replace(/^(#{1,6} |- )/, "")).join("\n");
+  replaceText(a, b, out, all || lines.length > 1 ? a : a + out.length, a + out.length);
+}
+function insertBlock(block, selFrom, selLen) {
+  const ta = $("text"), v = ta.value, a = ta.selectionStart, b = ta.selectionEnd;
+  const lead = a && v[a - 1] !== "\n" ? "\n" : "", trail = v[b] && v[b] !== "\n" ? "\n" : "";
+  const start = a + lead.length + selFrom;
+  replaceText(a, b, lead + block + trail, start, start + selLen);
+}
+const FORMATS = {
+  bold: () => wrap("**", "**", "bold text"),
+  italic: () => wrap("*", "*", "italic text"),
+  strike: () => wrap("<s>", "</s>", "text"),
+  code: () => wrap("<code>", "</code>", "code"),
+  heading: () => prefixLines("### "),
+  list: () => prefixLines("- "),
+  link: () => {
+    const ta = $("text"), a = ta.selectionStart, b = ta.selectionEnd, sel = ta.value.slice(a, b);
+    if (/^https?:\/\/\S+$/.test(sel)) return replaceText(a, b, "[text](" + sel + ")", a + 1, a + 5);
+    const t = sel || "text";
+    replaceText(a, b, "[" + t + "](https://)", a + t.length + 3, a + t.length + 11);
+  },
+  table: () => insertBlock("| Column 1 | Column 2 |\n| --- | --- |\n| text | text |", 2, 8),
+  pre: () => { const ta = $("text"), sel = ta.value.slice(ta.selectionStart, ta.selectionEnd); insertBlock("<pre>\n" + sel + "\n</pre>", 6, sel.length); }
+};
+$("fmt").querySelectorAll("button").forEach(btn => {
+  btn.addEventListener("pointerdown", e => e.preventDefault());   // garde la sélection dans le texte
+  btn.addEventListener("click", () => FORMATS[btn.dataset.f]());
+});
 
 /* ---------- Brouillon (nouvelle note seulement) ---------- */
 function saveDraft() { if (!editing) store.set(KEY_DRAFT, JSON.stringify({ date: $("date").value, topics: $("topics").value, text: $("text").value })); }

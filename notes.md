@@ -1106,3 +1106,5 @@ Delimit your subject
 
 Broad: “How can technology improve our connection to nature?” 
 More focused: “How do local residents describe changes in their attention to a local river after using a sound-based walking guide?"
+
+Mediation design

@@ -1,4 +1,4 @@
-# Logbook
+# Rotopia
 
 This repository is a collection of thoughts.
 

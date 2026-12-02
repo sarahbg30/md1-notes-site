@@ -10,11 +10,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Logbook">
-<link rel="apple-touch-icon" href="icons/logbook-180.png?v=2">
-<link rel="icon" type="image/png" href="icons/logbook-180.png?v=2">
-<link rel="manifest" href="logbook.webmanifest?v=2">
-<title>Logbook · Write v2</title>
+<meta name="apple-mobile-web-app-title" content="Rotopia">
+<link rel="apple-touch-icon" href="icons/rotopia-180.png?v=3">
+<link rel="icon" type="image/png" href="icons/rotopia-180.png?v=3">
+<link rel="manifest" href="rotopia.webmanifest?v=3">
+<title>Rotopia · Write v2</title>
 <style>
 :root {
   --bg: #efeae2; --panel: #f0f2f5; --bar: #008069; --bar-fg: #ffffff; --list: #ffffff;
@@ -218,13 +218,13 @@ footer { flex: 0 0 auto; background: var(--panel); padding: 6px 8px; padding-bot
   <!-- ===== Liste des sujets ===== -->
   <section class="screen" id="home">
     <header>
-      <h1>Logbook</h1>
+      <h1>Rotopia</h1>
       <a class="hbtn" href="./">Site</a>
       <button type="button" class="hbtn" id="logout" hidden>Log out</button>
     </header>
 
     <!-- Sans clé : simple message. Champ de la clé seulement sur write-v2.html#connect -->
-    <p class="sys" id="private" hidden>This page is private. <a href="./">Read the logbook</a>.</p>
+    <p class="sys" id="private" hidden>This page is private. <a href="./">Read Rotopia</a>.</p>
     <div class="gate" id="setup" hidden>
       <input type="password" id="token" autocomplete="off" spellcheck="false" placeholder="Access key  github_pat_…" aria-label="Access key">
       <button type="button" class="send" id="save-token">Connect</button>
@@ -248,7 +248,7 @@ footer { flex: 0 0 auto; background: var(--panel); padding: 6px 8px; padding-bot
     </header>
 
     <main id="main">
-      <div class="placeholder" id="placeholder"><b>Logbook</b><span>Choose a topic on the left, or start a new one with +.</span></div>
+      <div class="placeholder" id="placeholder"><b>Rotopia</b><span>Choose a topic on the left, or start a new one with +.</span></div>
       <div id="items" hidden></div>
     </main>
 

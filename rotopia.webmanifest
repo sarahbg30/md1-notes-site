@@ -1,0 +1,13 @@
+{
+  "name": "Rotopia",
+  "short_name": "Rotopia",
+  "start_url": "write-v2.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#008069",
+  "theme_color": "#008069",
+  "icons": [
+    { "src": "icons/rotopia-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icons/rotopia-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

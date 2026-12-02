@@ -146,6 +146,15 @@ footer { flex: 0 0 auto; background: var(--panel); padding: 6px 8px; padding-bot
 .field textarea { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; resize: none; font: inherit; color: var(--fg); padding: 9px 6px; height: 40px; max-height: 40vh; line-height: 1.4; }
 .icon { all: unset; cursor: pointer; flex: 0 0 auto; width: 36px; height: 38px; display: grid; place-items: center; color: var(--muted); font-size: 20px; }
 .icon.on { color: var(--accent); }
+.icon.aa { font-size: 15px; font-weight: 600; width: 32px; }
+/* Barre de mise en forme (bouton Aa) */
+.fmt { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 0 2px; }
+.fmt::-webkit-scrollbar { display: none; }
+.fmt button { all: unset; cursor: pointer; flex: 0 0 auto; min-width: 38px; height: 34px; padding: 0 10px; box-sizing: border-box; border-radius: 10px; background: var(--pill); color: var(--fg); display: grid; place-items: center; font-size: 15px; }
+.fmt button:active { background: var(--accent); color: #fff; }
+.fmt button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.fmt .b { font-weight: 700; } .fmt .i { font-style: italic; font-family: Georgia, serif; } .fmt .s { text-decoration: line-through; }
+.fmt .mono { font-family: "Courier New", Courier, monospace; font-size: 14px; }
 .icon svg, .send svg { width: 22px; height: 22px; fill: currentColor; }
 .send { all: unset; cursor: pointer; flex: 0 0 auto; width: 46px; height: 46px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; }
 .send:disabled { opacity: .5; cursor: default; }
@@ -254,7 +263,7 @@ footer { flex: 0 0 auto; background: var(--panel); padding: 6px 8px; padding-bot
         <label>Topics<input type="text" id="topics" placeholder="theory, Wendy-Chun" autocomplete="off"></label>
         <div class="new-topics" id="new-topics" hidden></div>
         <div class="chips" id="known-topics" aria-label="Existing topics"></div>
-        <p class="hint">Links <code>[title](https://…)</code> · italic <code>*text*</code> · bold <code>**text**</code> · heading <code>### text</code> · HTML works too</p>
+        <p class="hint">Formatting: tap <b>Aa</b> in the message field. HTML works too.</p>
         <div class="panel-foot"><button type="button" id="clear">Clear the note</button><button type="button" id="panel-close">Done</button></div>
       </div>
 
@@ -264,9 +273,20 @@ footer { flex: 0 0 auto; background: var(--panel); padding: 6px 8px; padding-bot
       </div>
       <div class="thumbs" id="files" hidden></div>
 
+      <div class="fmt" id="fmt" hidden role="toolbar" aria-label="Formatting">
+        <button type="button" class="b" data-f="bold" title="Bold  **text**" aria-label="Bold">B</button>
+        <button type="button" class="i" data-f="italic" title="Italic  *text*" aria-label="Italic">I</button>
+        <button type="button" class="s" data-f="strike" title="Strikethrough  &lt;s&gt;text&lt;/s&gt;" aria-label="Strikethrough">S</button>
+        <button type="button" data-f="heading" title="Heading  ### text" aria-label="Heading">H</button>
+        <button type="button" data-f="link" title="Link  [text](https://…)" aria-label="Link">🔗</button>
+        <button type="button" data-f="list" title="List  - item" aria-label="List">• List</button>
+        <button type="button" class="mono" data-f="code" title="Code  &lt;code&gt;text&lt;/code&gt;" aria-label="Code">&lt;/&gt;</button>
+        <button type="button" class="mono" data-f="pre" title="Drawing / ASCII  &lt;pre&gt;…&lt;/pre&gt;" aria-label="Drawing block">pre</button>
+      </div>
       <div class="bar">
         <div class="field">
           <button type="button" class="icon" id="topics-btn" aria-label="More topics" title="More topics">#</button>
+          <button type="button" class="icon aa" id="fmt-btn" aria-label="Formatting" title="Formatting" aria-pressed="false">Aa</button>
           <textarea id="text" rows="1" placeholder="Message"></textarea>
           <label class="icon" title="Add images" aria-label="Add images">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 6v11.5a4 4 0 0 1-8 0V5a2.5 2.5 0 0 1 5 0v10.5a1 1 0 0 1-2 0V6H10v9.5a2.5 2.5 0 0 0 5 0V5a4 4 0 0 0-8 0v12.5a5.5 5.5 0 0 0 11 0V6h-1.5z"/></svg>
@@ -856,6 +876,72 @@ $("panel-close").onclick = () => { renderTopics(); setPanel(false); };
 function renderDate() { $("date-label").textContent = /^\d{4}-\d{2}-\d{2}$/.test($("date").value) ? shortDay($("date").value) : "Choose a date"; }
 $("date").addEventListener("input", renderDate);
 $("date").addEventListener("change", renderDate);
+
+/* ---------- Mise en forme : boutons qui écrivent le Markdown autour de la sélection ---------- */
+const KEY_FMT = "logbook-fmt";
+function setFmt(open) {
+  $("fmt").hidden = !open; $("fmt-btn").classList.toggle("on", open); $("fmt-btn").setAttribute("aria-pressed", open);
+  store.set(KEY_FMT, open ? "1" : "");
+}
+$("fmt-btn").onclick = () => setFmt($("fmt").hidden);
+setFmt(!!store.get(KEY_FMT));
+// Remplace [a, b] par str (garde le « Annuler » du clavier quand c'est possible) puis sélectionne [s2, e2]
+function replaceText(a, b, str, s2, e2) {
+  const ta = $("text");
+  ta.focus(); ta.setSelectionRange(a, b);
+  let ok = false; try { ok = document.execCommand("insertText", false, str); } catch {}
+  if (!ok || ta.value.slice(a, a + str.length) !== str) ta.setRangeText(str, a, b, "end");
+  ta.setSelectionRange(s2, e2);
+  saveDraft(); grow();
+}
+// Entourer la sélection (ou retirer si c'est déjà entouré)
+function wrap(before, after, placeholder) {
+  const ta = $("text"), v = ta.value, a = ta.selectionStart, b = ta.selectionEnd, sel = v.slice(a, b);
+  if (v.slice(a - before.length, a) === before && v.slice(b, b + after.length) === after)
+    return replaceText(a - before.length, b + after.length, sel, a - before.length, b - before.length);
+  if (sel.startsWith(before) && sel.endsWith(after) && sel.length >= before.length + after.length) {
+    const inner = sel.slice(before.length, sel.length - after.length);
+    return replaceText(a, b, inner, a, a + inner.length);
+  }
+  const text = sel || placeholder;
+  replaceText(a, b, before + text + after, a + before.length, a + before.length + text.length);
+}
+// Ajouter (ou retirer) un début de ligne sur chaque ligne sélectionnée
+function prefixLines(prefix) {
+  const ta = $("text"), v = ta.value;
+  const a = v.lastIndexOf("\n", ta.selectionStart - 1) + 1;
+  let b = v.indexOf("\n", ta.selectionEnd - (ta.selectionEnd > ta.selectionStart && v[ta.selectionEnd - 1] === "\n" ? 1 : 0)); if (b < 0) b = v.length;
+  const lines = v.slice(a, b).split("\n");
+  const all = lines.every(l => l.startsWith(prefix));
+  const out = lines.map(l => all ? l.slice(prefix.length) : prefix + l.replace(/^(#{1,6} |- )/, "")).join("\n");
+  replaceText(a, b, out, all || lines.length > 1 ? a : a + out.length, a + out.length);
+}
+const FORMATS = {
+  bold: () => wrap("**", "**", "bold text"),
+  italic: () => wrap("*", "*", "italic text"),
+  strike: () => wrap("<s>", "</s>", "text"),
+  code: () => wrap("<code>", "</code>", "code"),
+  heading: () => prefixLines("### "),
+  list: () => prefixLines("- "),
+  link: () => {
+    const ta = $("text"), a = ta.selectionStart, b = ta.selectionEnd, sel = ta.value.slice(a, b);
+    if (/^https?:\/\/\S+$/.test(sel)) { const s = "[text](" + sel + ")"; return replaceText(a, b, s, a + 1, a + 5); }
+    const t = sel || "text", s = "[" + t + "](https://)";
+    replaceText(a, b, s, a + t.length + 3, a + t.length + 11);   // le curseur sur « https:// » pour coller l'adresse
+  },
+  pre: () => {
+    const ta = $("text"), v = ta.value, a = ta.selectionStart, b = ta.selectionEnd, sel = v.slice(a, b);
+    const lead = a && v[a - 1] !== "\n" ? "\n" : "", trail = v[b] && v[b] !== "\n" ? "\n" : "";
+    const body = sel || "";
+    const s = lead + "<pre>\n" + body + "\n</pre>" + trail;
+    const start = a + lead.length + 6;
+    replaceText(a, b, s, start, start + body.length);
+  }
+};
+$("fmt").querySelectorAll("button").forEach(btn => {
+  btn.addEventListener("pointerdown", e => e.preventDefault());   // le clavier reste ouvert et la sélection aussi
+  btn.addEventListener("click", () => FORMATS[btn.dataset.f]());
+});
 
 /* ---------- Champ de texte qui grandit ---------- */
 function grow() { const t = $("text"); t.style.height = "40px"; t.style.height = Math.max(40, Math.min(t.scrollHeight, innerHeight * 0.4)) + "px"; }

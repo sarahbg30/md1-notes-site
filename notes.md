@@ -1108,3 +1108,11 @@ Broad: “How can technology improve our connection to nature?”
 More focused: “How do local residents describe changes in their attention to a local river after using a sound-based walking guide?"
 
 Mediation design
+
+## 2026-12-02
+
+| Key concept | What must you define? | What/Who could you observe, interview or document? |
+| :--- | :---: | ---: |
+| key1 | define | observe |
+| key2 | define | observe |
+| key3 | define | observe|

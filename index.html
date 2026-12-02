@@ -34,7 +34,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 var(--
   .menu-toggle:hover, .menu-toggle[aria-expanded="true"] { color: var(--fg); }
   nav:not(.open) #menu-body { display: none; }
   nav.open #menu-body { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
-  nav li > button { padding: 6px; }
+  nav li > button, nav .annexes a { padding: 6px; }
   .cal button { padding: 7px 0; }
   .filter button, .tag { padding: 4px 0; }
 }
@@ -44,6 +44,8 @@ h2 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacin
 nav ul { list-style: none; margin: 0; padding: 0; }
 nav li > button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; justify-content: space-between; width: 100%; padding: 3px 6px; margin-left: -6px; }
 nav li > button:hover { background: var(--hover); }
+.annexes a { display: flex; justify-content: space-between; padding: 3px 6px; margin-left: -6px; color: inherit; text-decoration: none; }
+.annexes a:hover { background: var(--hover); }
 nav button[aria-current="true"] { font-weight: 600; }
 button:focus-visible { outline: 1px solid var(--fg); outline-offset: 1px; }
 nav .n { color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -106,6 +108,11 @@ article img { display: block; max-width: 100%; height: auto; margin: 4px 0; }
     </div>
     <div id="menu-body">
     <ul><li><button type="button" id="f-all">All notes <span class="n" id="count-all"></span></button></li></ul>
+    <h2>Annexes</h2>
+    <ul class="annexes">
+      <li><a href="https://www.figma.com/board/NlmLs0hXhmhTVMLA8lv3Ez/designing-questions?node-id=0-1" target="_blank" rel="noopener">Figma board <span class="n">↗</span></a></li>
+      <li><a href="https://www.are.na/sarah-courtade/designing-questions-md1" target="_blank" rel="noopener">Are.na channel <span class="n">↗</span></a></li>
+    </ul>
     <h2>Calendar</h2>
     <div class="cal-head">
       <button type="button" id="cal-prev" aria-label="Previous month">‹</button>

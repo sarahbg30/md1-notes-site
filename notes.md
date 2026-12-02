@@ -1113,6 +1113,6 @@ Mediation design
 
 | Key concept | What must you define? | What/Who could you observe, interview or document? |
 | :--- | :---: | ---: |
-| key1 | define | observe |
-| key2 | define | observe |
-| key3 | define | observe|
+| language | define | observe |
+| curation | define | observe |
+| organization | define | observe|

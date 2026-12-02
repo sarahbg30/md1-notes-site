@@ -1096,3 +1096,13 @@ Investigating this matters because ... I want to collect perspectives
 - The metaphor of the immortal jellyfish
 
 connect to a design project
+
+## 2026-12-02
+#thesis #DesigningQuestions
+
+Link it back to everyday exemples
+Habit, ritual, phenomenon
+Delimit your subject
+
+Broad: “How can technology improve our connection to nature?” 
+More focused: “How do local residents describe changes in their attention to a local river after using a sound-based walking guide?"

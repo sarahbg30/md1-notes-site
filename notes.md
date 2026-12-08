@@ -1116,3 +1116,9 @@ Mediation design
 | language | define | observe |
 | curation | define | observe |
 | organization | define | observe|
+
+## 2026-12-02
+#installation #Festival
+
+ENIAROF
+The hydra monster funfair

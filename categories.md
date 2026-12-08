@@ -26,7 +26,7 @@
 #book #video #music #Games #are.na #board #conference #festivals #Robots #ascii #GraphicDesign
 
 ## Workshops
-#Workshop #FromPlayToPrevention #ECAL
+#Workshop #FromPlayToPrevention #ECAL #Festival
 
 ## Other
 #thesis #artist #artists #alumni #advice #Idea #Training-to-research

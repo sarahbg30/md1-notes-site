@@ -1110,14 +1110,6 @@ More focused: “How do local residents describe changes in their attention to a
 Mediation design
 
 ## 2026-12-02
-
-| Key concept | What must you define? | What/Who could you observe, interview or document? |
-| :--- | :---: | ---: |
-| language | define | observe |
-| curation | define | observe |
-| organization | define | observe|
-
-## 2026-12-02
 #installation #Festival
 
 ENIAROF

@@ -3,6 +3,8 @@ Bibliography of Rotopia, shown on the site under Annexes → Bibliography.
 How to write in this file:
   # Group title          → a section (e.g. Books, Already read, Practical)
   ## Reference           → one reference, in the bibliographic format
+  #tag #otherTag         → tags, on the line just under the reference (no space after #;
+                           #designFiction is shown as “design fiction”)
   any other line         → your notes about that reference (empty line = new paragraph)
   [text](https://…)      → a link; a bare https://… address also becomes a link
   - item                 → a list item
@@ -12,17 +14,25 @@ This comment is not shown on the site.
 # Theory
 
 ## BLEECKER, Julian, FOSTER, Nick, GIRARDIN, Fabien et NOVA, Nicolas, 2022. The manual of design fiction. Venice (Calif.) : Near Future Laboratory. ISBN 978-0-9905633-1-0.
+#designFiction
 Represent the consequences of decision making.
 
 ## BRAMANTI, Carlo, 2025. Conspiratorial design : information design for the bigger picture. Eindhoven : Set Margins'. ISBN 978-90-834498-7-6.
+#truth
 Often thought of as opposites. Simplifies and the essence of things. The Truth. Create confusion. Design is expected to deal with reality. Design and conspiracy mirror each other, adopt comparable representations, practices and artifacts. Conspiratorial Design.
 
+Synopsis (Wikipedia) : This book deals with Design and Conspiracy Theories, two things that are often thought of as opposites. Design is generally perceived as something that simplifies and targets the essence of things; something that should say the Truth. Conspiracy theories instead are far-fetched and create confusion. Design is expected to be able to bypass false rhetorics because its very premise is to deal with how things work in reality. However, what is argued in this book is that design and conspiracy theories mirror each other. They act with similar goals and they adopt comparable representations. They intersect in their practices and in their artifacts because they share a common ground at their fundaments. This common ground is Conspiratorial Design.
+
 ## DÁVILA, Patricio (éd.), 2019. Diagrams of power : visualizing, mapping, and performing resistance. Eindhoven : Onomatopee. ISBN 978-94-93148-03-1.
+#truth
+Synopsis (Wikipedia) : We draw diagrams to help us think, communicate and put forth what we think is important or what we want to be true. While some diagrams are seen as statements of fact, they can also further agendas by discounting other realities beneath a cloak of perceived objectivity. Diagrams of power work against representations that claim omniscience by speaking from a position, and making visible what and who gets represented and who does the representing. They also make us consider how we create and maintain relations between producers and receivers of particular forms of knowledge. Diagrams of Power: Visualizing, Mapping, and Performing Resistance, brings together the work of designers, artists, cartographers, geographers, researchers and activists who create diagrams to tell inconvenient stories that upset and resist the status quo.
 
 ## HARAWAY, Donna J., 2016. Staying with the trouble : making kin in the Chthulucene. Durham : Duke University Press. Experimental futures. ISBN 978-0-8223-6224-1.
 
 ## LE GUIN, Ursula K., 2019. The carrier bag theory of fiction. Londres : Ignota. ISBN 978-1-9996759-9-8. (essay from 1986, with an introduction by Donna Haraway)
 The killer story. Nous avons fondé notre histoire sur des récits centrés autour de la violence alors que ça aurait pu être fait autrement, puisque l'espèce survit grâce au sens collectif de notre espèce. C'est pas qu'une vue de l'esprit.
+
+Synopsis (Payot library) : In The Carrier Bag Theory of Fiction, visionary author Ursula K. Le Guin retells the story of human origin by redefining technology as a cultural carrier bag rather than a weapon of domination. Hacking the linear, progressive mode of the Techno-Heroic, the Carrier Bag Theory of human evolution proposes: 'before the tool that forces energy outward, we made the tool that brings energy home.' Prior to the preeminence of sticks, swords and the Hero's long, hard, killing tools, our ancestors' greatest invention was the container: the basket of wild oats, the medicine bundle, the net made of your own hair, the home, the shrine, the place that contains whatever is sacred. The recipient, the holder, the story. The bag of stars. This influential essay opens a portal to terra ignota: unknown lands where the possibilities of human experience and knowledge can be discovered anew. With a new introduction by Donna Haraway, the eminent cyberfeminist, author of the revolutionary A Cyborg Manifesto and most recently, Staying with the Trouble and Manifestly Haraway. With images by Lee Bul, a leading South Korean feminist artist who had a retrospective at London's Hayward Gallery in 2018.
 
 ## McKITTRICK, Katherine, 2021. Dear science and other stories. Durham : Duke University Press. Errantries. ISBN 978-1-4780-1104-0.
 [PDF](https://www.crassh.cam.ac.uk/wp-content/uploads/2025/10/McKittrick_Dear-Science.pdf)
@@ -30,6 +40,9 @@ The killer story. Nous avons fondé notre histoire sur des récits centrés auto
 McKittrick challenges the idea that science is a neutral, all-knowing, and purely objective authority. Drawing on Black studies, cultural geography, Black feminism, and thinkers like Sylvia Wynter, she shows how claims to scientific objectivity often hide colonial and racist assumptions while treating marginalized people as objects of study rather than full human thinkers.
 
 ## OUREDNIK, André, 2019. Hypertopie : de l'utopie à l'omniscience. Genève : La Baconnière. ISBN 978-2-88960-003-8.
+#memory
+Synopsis (Blog F. Richard) :
+
 1. Utopia. Thomas More, 16th c.: u-topos = "no-place"; eu-topos = "good place". Ideal state: perfect, just, rigid. Everyday meaning: dreamed future that will never happen.
 2. Society & place. Don't confuse society with topography (human vs physical geography). Places disappear with their society. Let go of utopian voids and novelistic heroism (the protagonist).
 3. Political danger. Narrative imaginary (hero) ≈ political imaginary (strong leader over democracy). "Utopia of the present moment": perfect unity here and now. Never real: no perfect union, no universal agreement.
@@ -60,6 +73,7 @@ En une phrase : là où Perec montre des objets vidés par le désir, Ponge leur
 A high res image requires to be rich to store it somewhere? Proletarian is low res and tech bro high res pro max?
 
 ## THOREAU, Henry David, [année de votre édition]. Walden; or, Life in the woods. [Lieu] : [Éditeur]. ISBN. (first published in 1854 by Ticknor and Fields, Boston)
+Synopsis (GoodReads) : Originally published in 1854, Walden; or, Life in the Woods, is a vivid account of the time that Henry D. Thoreau lived alone in a secluded cabin at Walden Pond. It is one of the most influential and compelling books in American literature. Much of Walden's material is derived from Thoreau's journals and contains such engaging pieces as "Reading" and "The Pond in the Winter" Other famous sections involve Thoreau's visits with a Canadian woodcutter and with an Irish family, a trip to Concord, and a description of his bean field. This is the complete and authoritative text of Walden-as close to Thoreau's original intention as all available evidence allows. For the student and for the general reader, this is the ideal presentation of Thoreau's great document of social criticism and dissent.
 
 # Already read
 

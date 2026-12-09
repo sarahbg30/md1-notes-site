@@ -61,7 +61,11 @@ nav li > button:hover { background: var(--hover); }
 #bib a { color: inherit; text-underline-offset: 2px; overflow-wrap: anywhere; }
 #bib .bib-head a { color: var(--muted); }
 #bib .todo { color: var(--muted); }
-#bib details.entry > summary { list-style: none; cursor: pointer; display: flex; gap: 8px; padding: 2px 0; }
+#bib details.entry > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 8px; padding: 2px 0; }
+#bib .btags { margin-left: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 12px; font-size: 13px; color: var(--muted); padding-left: 12px; }
+#bib .btags .tag:hover { color: var(--fg); }
+#bib-filter { margin: 0 0 8px; }
+#bib .syn { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
 #bib details.entry > summary::-webkit-details-marker { display: none; }
 #bib details.entry > summary::before { content: "▸"; color: var(--muted); flex: none; width: 1em; }
 #bib details.entry[open] > summary::before { content: "▾"; }
@@ -168,7 +172,7 @@ article img { display: block; max-width: 100%; height: auto; margin: 4px 0; }
     <div class="found" id="found" hidden></div>
     <div class="filter" id="filter" hidden><span id="filter-label"></span><button type="button" id="clear">Show all</button></div>
     <div id="notes"></div>
-    <div id="bib" hidden><p class="bib-head"><span>Bibliography</span><span class="bib-tools"><button type="button" id="bib-open">Open all</button><button type="button" id="bib-close">Close all</button><a href="https://www.figma.com/board/NlmLs0hXhmhTVMLA8lv3Ez/designing-questions?node-id=90-1783" target="_blank" rel="noopener">Figma board ↗</a></span></p><div id="bib-body"></div></div>
+    <div id="bib" hidden><p class="bib-head"><span>Bibliography</span><span class="bib-tools"><button type="button" id="bib-open">Open all</button><button type="button" id="bib-close">Close all</button><a href="https://www.figma.com/board/NlmLs0hXhmhTVMLA8lv3Ez/designing-questions?node-id=90-1783" target="_blank" rel="noopener">Figma board ↗</a></span></p><div class="filter" id="bib-filter" hidden><span id="bib-filter-label"></span><button type="button" id="bib-clear">Show all</button></div><div id="bib-body"></div></div>
     <div class="status" id="status">Loading…</div>
   </main>
 </div>
@@ -496,6 +500,7 @@ async function showBib() {
   const md = await bibReady;
   if (md === null) { body.innerHTML = '<p class="status">The bibliography could not be loaded.</p>'; return; }
   body.replaceChildren(bibRender(md));
+  bibApplyTag();
   bibShown = true;
 }
 // « LE GUIN » → « Le Guin », « McKITTRICK » → « McKittrick »
@@ -507,6 +512,26 @@ function bibAuthors(ref) {
   return m[1].split(/,|\s+et\s+|\s+and\s+|\s*&\s*/).map(x => x.replace(/\(.*?\)/g, "").trim())
     .filter(x => /\p{Lu}{2}/u.test(x) && !/\p{Ll}{2,}\s*$/u.test(x.replace(/^(Mc|De)/, "")) ).map(bibName);
 }
+// #designFiction → « design fiction »
+const bibTagLabel = t => t.replace(/(\p{Ll})(\p{Lu})/gu, "$1 $2").replace(/[-_]/g, " ").toLowerCase();
+let bibTag = null;
+function bibApplyTag() {
+  const box = $("bib-body");
+  box.querySelectorAll("details.entry").forEach(d => d.hidden = !!bibTag && !d.dataset.tags.split(" ").includes(bibTag));
+  box.querySelectorAll("h3").forEach(h => {
+    let n = h.nextElementSibling, any = false;
+    while (n && n.tagName !== "H3") { if (!n.hidden) any = true; n = n.nextElementSibling; }
+    h.hidden = !any;
+  });
+  $("bib-filter").hidden = !bibTag;
+  $("bib-filter-label").textContent = bibTag ? "Tag: " + bibTagLabel(bibTag) : "";
+}
+$("bib-body").addEventListener("click", e => {
+  const b = e.target.closest(".tag[data-tag]"); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  bibTag = b.dataset.tag; bibApplyTag(); window.scrollTo({ top: 0 });
+});
+$("bib-clear").onclick = () => { bibTag = null; bibApplyTag(); };
 // Titre court d'une référence : après « ANNÉE. » jusqu'au « : » ou au point suivant
 function bibTitle(ref) {
   const m = ref.match(/(?:\b\d{4}|\[[^\]]*\])\.\s+(.*)/);
@@ -524,7 +549,7 @@ function bibInline(raw) {
 }
 function bibNotes(lines) {
   let out = "", list = null, para = [];
-  const flushPara = () => { if (para.length) { out += `<p>${para.map(bibInline).join("<br>")}</p>`; para = []; } };
+  const flushPara = () => { if (para.length) { out += `<p>${para.map(bibInline).join("<br>").replace(/^Synopsis \(([^)]*)\)\s*:\s*/, (m, src) => `<span class="syn">Synopsis (${src})</span><br>`)}</p>`; para = []; } };
   const flushList = () => { if (list) { out += `<${list.tag}>${list.items.map(i => `<li>${bibInline(i)}</li>`).join("")}</${list.tag}>`; list = null; } };
   for (const l of lines) {
     const ul = l.match(/^\s*[-*]\s+(.*)/), ol = l.match(/^\s*\d+[.)]\s+(.*)/);
@@ -547,13 +572,16 @@ function bibRender(md) {
     const d = document.createElement("details"); d.className = "entry"; d.id = "bib-" + n++;
     const authors = bibAuthors(entry.ref);
     const title = bibTitle(entry.ref);
-    d.innerHTML = `<summary><span><span class="t">${bibEsc(title)}</span>${authors.length ? ` <span class="a">— ${bibEsc(authors.join(", "))}</span>` : ""}</span></summary>`
+    d.innerHTML = `<summary><span><span class="t">${bibEsc(title)}</span>${authors.length ? ` <span class="a">— ${bibEsc(authors.join(", "))}</span>` : ""}</span>`
+      + (entry.tags.length ? `<span class="btags">${entry.tags.map(t => `<button type="button" class="tag" data-tag="${bibEsc(t.toLowerCase())}">${bibEsc(bibTagLabel(t))}</button>`).join("")}</span>` : "") + `</summary>`
       + `<p class="ref">${bibInline(entry.ref)}</p>` + (entry.notes.some(l => l.trim()) ? `<div class="notes">${bibNotes(entry.notes)}</div>` : "");
+    d.dataset.tags = entry.tags.map(t => t.toLowerCase()).join(" ");
     root.append(d); entry = null;
   };
   for (const l of md.replace(/<!--[\s\S]*?-->/g, "").replace(/\r/g, "").split("\n")) {
     if (/^# /.test(l)) { close(); const h = document.createElement("h3"); h.textContent = l.slice(2).trim(); root.append(h); }
-    else if (/^## /.test(l)) { close(); entry = { ref: l.slice(3).trim(), notes: [] }; }
+    else if (/^## /.test(l)) { close(); entry = { ref: l.slice(3).trim(), notes: [], tags: [] }; }
+    else if (entry && /^#\S/.test(l.trim()) && !entry.notes.some(x => x.trim())) entry.tags.push(...l.trim().split(/\s+/).filter(t => /^#\S/.test(t)).map(t => t.slice(1)));
     else if (entry) entry.notes.push(l);
   }
   close();

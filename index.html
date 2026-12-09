@@ -506,10 +506,10 @@ async function showBib() {
   bibShown = true;
 }
 // « LE GUIN » → « Le Guin », « McKITTRICK » → « McKittrick »
-const bibName = a => a.split(/(\s+|-)/).map(w => w.length > 1 ? w[0] + w.slice(1).toLowerCase() : w).join("").replace(/\b(Mc|De)([a-z])/g, (m, p, c) => p + c.toUpperCase());
+const bibName = a => a.split(/(\s+|-)/).map((w, i) => i > 0 && /^(of|de|du|des|the|and)$/i.test(w) ? w.toLowerCase() : w.length > 1 ? w[0] + w.slice(1).toLowerCase() : w).join("").replace(/\b(Mc|De)([a-z])/g, (m, p, c) => p + c.toUpperCase());
 // Tous les noms de famille (en majuscules) avant l'année : « BLEECKER, Julian, FOSTER, Nick… 2022. » → Bleecker, Foster…
 function bibAuthors(ref) {
-  const m = ref.match(/^(.*?),?\s*(?:\b\d{4}|\[[^\]]*\])\./);
+  const m = ref.match(/^(.*?),\s*(?:\d{4}|\[[^\]]*\])\./);
   if (!m) return [];
   return m[1].split(/,|\s+et\s+|\s+and\s+|\s*&\s*/).map(x => x.replace(/\(.*?\)/g, "").trim())
     .filter(x => /\p{Lu}{2}/u.test(x) && !/\p{Ll}{2,}\s*$/u.test(x.replace(/^(Mc|De)/, "")) ).map(bibName);
@@ -536,8 +536,8 @@ $("bib-body").addEventListener("click", e => {
 $("bib-clear").onclick = () => { bibTag = null; bibApplyTag(); };
 // Titre court d'une référence : après « ANNÉE. » jusqu'au « : » ou au point suivant
 function bibTitle(ref) {
-  const m = ref.match(/(?:\b\d{4}|\[[^\]]*\])\.\s+(.*)/);
-  const t = (m ? m[1] : ref).match(/^(.+?)(?:\s:\s|\.\s|\.$|$)/)[1].trim();
+  const m = ref.match(/,\s*(?:\d{4}|\[[^\]]*\])\.\s+(.*)/);
+  const t = (m ? m[1] : ref).match(/^(.+?)(?:\s:\s|\.\s|\.$|$)/)[1].replace(/\s*\[(vidéo|video|playlist|film|podcast|YouTube Short)\]/gi, "").trim();
   return t.charAt(0).toUpperCase() + t.slice(1);
 }
 const bibEsc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

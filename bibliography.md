@@ -96,6 +96,25 @@ Synopsis (GoodReads) : Originally published in 1854, Walden; or, Life in the Woo
 ## SUPERFLUX, 2018. Mitigation of shock. Superflux [en ligne]. Disponible à l'adresse : https://superflux.in/work/mitigation-of-shock/ [consulté le JJ mois AAAA]. (installation commissioned by the CCCB, Barcelona, for "After the End of the World")
 #designFiction
 
+# Videography
+
+## YouTube Videography [playlist]. Disponible à l'adresse : https://www.youtube.com/playlist?list=PLYmEg2Tj7j2w
+My YouTube playlist (linked in the annexes on the Figma board).
+
+## NOVA, Nicolas, [s.d.]. Design fiction et anthropologie [vidéo]. YouTube.
+Next to The manual of design fiction. [See it on the Figma board](https://www.figma.com/board/NlmLs0hXhmhTVMLA8lv3Ez/designing-questions?node-id=132-1425)
+
+## Le livre qu'on ne pouvait pas ouvrir [vidéo]. YouTube.
+[See it on the Figma board](https://www.figma.com/board/NlmLs0hXhmhTVMLA8lv3Ez/designing-questions?node-id=65-1759) (section « the book we couldn't open »)
+
+## THE BRITISH ACADEMY, [s.d.]. How are machine learning algorithms driving polarisation? [vidéo]. YouTube. Disponible à l'adresse : https://youtu.be/AK_zNivJLMk
+Watched for my notes on Wendy Chun (13 October 2026).
+
+## UNIVERSITY OF BARCELONA, 2015. Conversations between self and self as Sigmund Freud [vidéo]. YouTube. Disponible à l'adresse : https://youtu.be/sn-UNGcbi2Q
+
+## Thoreau and brain rot [YouTube Short]. Disponible à l'adresse : https://www.youtube.com/shorts/4ieVtMOHIUw
+Source cited on the Figma board about Thoreau warning of brain rot.
+
 # To read
 
 ## THOMPSON, Michael, 1979. Rubbish theory.

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotopia · Bibliography</title>
+<style>
+:root {
+  --bg: #ffffff; --fg: #1a1a1a; --muted: #6b6b6b; --line: #e2e2e2; --hover: #f3f3f3;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #161616; --fg: #e8e8e8; --muted: #9a9a9a; --line: #2e2e2e; --hover: #222222; color-scheme: dark; }
+}
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 var(--font); }
+.wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px 64px; }
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+h1 { font-size: 18px; font-weight: 600; margin: 0; }
+h1 a { color: inherit; text-decoration: none; }
+header nav { display: flex; gap: 16px; font-size: 14px; }
+header nav a { color: var(--muted); text-decoration: none; }
+header nav a:hover { color: var(--fg); }
+.lead { color: var(--muted); font-size: 13px; margin: 0 0 24px; }
+h2 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 36px 0 4px; }
+article { padding: 14px 0; border-top: 1px solid var(--line); }
+article .ref { margin: 0; overflow-wrap: anywhere; }
+article .notes { margin-top: 8px; padding-left: 12px; border-left: 2px solid var(--line); color: var(--fg); font-size: 14px; }
+article .notes p { margin: 0 0 8px; }
+article .notes p:last-child, article .notes ul:last-child { margin-bottom: 0; }
+article .notes ul, article .notes ol { margin: 0 0 8px; padding-left: 20px; }
+a { color: inherit; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.todo { color: var(--muted); }
+.status { color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1><a href="./">Rotopia</a></h1>
+    <nav>
+      <a href="./">← Notes</a>
+      <a href="https://www.figma.com/board/NlmLs0hXhmhTVMLA8lv3Ez/designing-questions?node-id=90-1783" target="_blank" rel="noopener">Figma board ↗</a>
+    </nav>
+  </header>
+  <p class="lead">Bibliography</p>
+  <main id="bib"><p class="status">Loading…</p></main>
+</div>
+<script>
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+// Liens Markdown [texte](url), adresses nues https://…, et [à compléter] en gris
+function inline(raw) {
+  const parts = [];
+  let s = raw.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (m, t, u) => { parts.push(`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`); return `\u0000${parts.length - 1}\u0000`; });
+  s = s.replace(/https?:\/\/[^\s\]]+[^\s\].,;:)]/g, u => { parts.push(`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>`); return `\u0000${parts.length - 1}\u0000`; });
+  s = esc(s).replace(/\[([^\]]+)\]/g, (m, t) => /votre|Lieu|Éditeur|JJ mois/.test(t) ? `<span class="todo">[${t}]</span>` : m);
+  return s.replace(/\u0000(\d+)\u0000/g, (m, i) => parts[i]);
+}
+function notesHtml(lines) {
+  let out = "", list = null, para = [];
+  const flushPara = () => { if (para.length) { out += `<p>${para.map(inline).join("<br>")}</p>`; para = []; } };
+  const flushList = () => { if (list) { out += `<${list.tag}>${list.items.map(i => `<li>${inline(i)}</li>`).join("")}</${list.tag}>`; list = null; } };
+  for (const l of lines) {
+    const ul = l.match(/^\s*[-*]\s+(.*)/), ol = l.match(/^\s*\d+[.)]\s+(.*)/);
+    if (ul || ol) {
+      flushPara();
+      const tag = ul ? "ul" : "ol";
+      if (list && list.tag !== tag) flushList();
+      (list ??= { tag, items: [] }).items.push((ul || ol)[1]);
+    } else if (!l.trim()) { flushPara(); flushList(); }
+    else { flushList(); para.push(l.trim()); }
+  }
+  flushPara(); flushList();
+  return out;
+}
+function render(md) {
+  const lines = md.replace(/<!--[\s\S]*?-->/g, "").replace(/\r/g, "").split("\n");
+  const root = document.createElement("div");
+  let entry = null;
+  const close = () => {
+    if (!entry) return;
+    const a = document.createElement("article");
+    a.innerHTML = `<p class="ref">${inline(entry.ref)}</p>` + (entry.notes.some(l => l.trim()) ? `<div class="notes">${notesHtml(entry.notes)}</div>` : "");
+    root.append(a); entry = null;
+  };
+  for (const l of lines) {
+    if (/^# /.test(l)) { close(); const h = document.createElement("h2"); h.textContent = l.slice(2).trim(); root.append(h); }
+    else if (/^## /.test(l)) { close(); entry = { ref: l.slice(3).trim(), notes: [] }; }
+    else if (entry) entry.notes.push(l);
+  }
+  close();
+  return root;
+}
+fetch("bibliography.md", { cache: "no-store" })
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+  .then(md => document.getElementById("bib").replaceChildren(render(md)))
+  .catch(() => { document.getElementById("bib").innerHTML = '<p class="status">The bibliography could not be loaded.</p>'; });
+</script>
+</body>
+</html>

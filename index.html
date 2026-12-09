@@ -46,6 +46,21 @@ nav li > button { all: unset; box-sizing: border-box; cursor: pointer; display: 
 nav li > button:hover { background: var(--hover); }
 .annexes a { display: flex; justify-content: space-between; padding: 3px 6px; margin-left: -6px; color: inherit; text-decoration: none; }
 .annexes a:hover { background: var(--hover); }
+.annexes a[aria-current="true"] { font-weight: 600; }
+.bib-head { display: flex; justify-content: space-between; gap: 16px; margin: 0 0 8px; font-weight: 600; }
+.bib-head a { font-weight: 400; font-size: 13px; color: var(--muted); text-decoration: none; }
+.bib-head a:hover { color: var(--fg); }
+#bib h3 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 32px 0 4px; }
+#bib h3:first-child { margin-top: 16px; }
+#bib .entry { padding: 12px 0; border-top: 1px solid var(--line); }
+#bib .ref { margin: 0; overflow-wrap: anywhere; }
+#bib .notes { margin-top: 8px; padding-left: 12px; border-left: 2px solid var(--line); font-size: 14px; }
+#bib .notes p { margin: 0 0 8px; }
+#bib .notes ul, #bib .notes ol { margin: 0 0 8px; padding-left: 20px; }
+#bib .notes > :last-child { margin-bottom: 0; }
+#bib a { color: inherit; text-underline-offset: 2px; overflow-wrap: anywhere; }
+#bib .bib-head a { color: var(--muted); }
+#bib .todo { color: var(--muted); }
 nav button[aria-current="true"] { font-weight: 600; }
 button:focus-visible { outline: 1px solid var(--fg); outline-offset: 1px; }
 nav .n { color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -111,7 +126,7 @@ article img { display: block; max-width: 100%; height: auto; margin: 4px 0; }
     <h2>Annexes</h2>
     <ul class="annexes">
       <li><a href="https://www.figma.com/board/NlmLs0hXhmhTVMLA8lv3Ez/designing-questions?node-id=0-1" target="_blank" rel="noopener">Figma board <span class="n">↗</span></a></li>
-      <li><a href="bibliography.html">Bibliography</a></li>
+      <li><a href="#bibliography" id="f-bib">Bibliography</a></li>
       <li><a href="https://www.are.na/sarah-courtade/designing-questions-md1" target="_blank" rel="noopener">Are.na channel <span class="n">↗</span></a></li>
       <li><details class="diplomas">
         <summary><span class="name">Diplômes</span></summary>
@@ -141,6 +156,7 @@ article img { display: block; max-width: 100%; height: auto; margin: 4px 0; }
     <div class="found" id="found" hidden></div>
     <div class="filter" id="filter" hidden><span id="filter-label"></span><button type="button" id="clear">Show all</button></div>
     <div id="notes"></div>
+    <div id="bib" hidden><p class="bib-head"><span>Bibliography</span><a href="https://www.figma.com/board/NlmLs0hXhmhTVMLA8lv3Ez/designing-questions?node-id=90-1783" target="_blank" rel="noopener">Figma board ↗</a></p><div id="bib-body"></div></div>
     <div class="status" id="status">Loading…</div>
   </main>
 </div>
@@ -305,7 +321,7 @@ function matches(n) {
   if (filter.kind === "tag") return n.tags.includes(filter.value);
   return true;
 }
-function setFilter(f) { filter = f; if (f.kind === "month") calMonth = f.value; setMenu(false); render(); window.scrollTo({ top: 0 }); }
+function setFilter(f) { filter = f; syncHash(); if (f.kind === "month") calMonth = f.value; setMenu(false); render(); window.scrollTo({ top: 0 }); }
 function setMenu(open) {
   document.querySelector("nav").classList.toggle("open", open);
   $("menu-toggle").setAttribute("aria-expanded", open ? "true" : "false");
@@ -396,6 +412,12 @@ function renderCalendar() {
 }
 
 function renderNotes() {
+  const isBib = filter.kind === "bib";
+  ["notes", "status"].forEach(id => $(id).hidden = isBib);
+  document.querySelector("main .search").hidden = isBib;
+  $("bib").hidden = !isBib;
+  $("f-bib").setAttribute("aria-current", isBib ? "true" : "false");
+  if (isBib) { $("filter").hidden = true; $("found").hidden = true; showBib(); return; }
   const list = notes.filter(matches).sort((a,b) => b.date.localeCompare(a.date) || a.order - b.order);
   const box = $("notes"); box.replaceChildren();
 
@@ -435,6 +457,75 @@ function renderNotes() {
 function render() { renderMenu(); renderCalendar(); renderNotes(); }
 
 $("f-all").onclick = () => setFilter({ kind:"all" });
+$("f-bib").onclick = e => { e.preventDefault(); setFilter({ kind:"bib" }); };
+
+/* ---------- Bibliographie : bibliography.md, affichée à la place des notes (#bibliography) ---------- */
+function syncHash() {
+  const want = filter.kind === "bib" ? "#bibliography" : "";
+  if (location.hash !== want) history.pushState(null, "", want || location.pathname + location.search);
+}
+function fromHash() {
+  const bib = location.hash === "#bibliography";
+  if (bib !== (filter.kind === "bib")) { filter = bib ? { kind:"bib" } : { kind:"all" }; setMenu(false); render(); window.scrollTo({ top: 0 }); }
+}
+window.addEventListener("popstate", fromHash);
+if (location.hash === "#bibliography") filter = { kind:"bib" };
+
+let bibLoaded = false;
+async function showBib() {
+  if (bibLoaded) return;
+  const body = $("bib-body");
+  body.innerHTML = '<p class="status">Loading…</p>';
+  try {
+    const res = await fetch("bibliography.md", { cache: "no-store" });
+    if (!res.ok) throw new Error();
+    body.replaceChildren(bibRender(await res.text()));
+    bibLoaded = true;
+  } catch { body.innerHTML = '<p class="status">The bibliography could not be loaded.</p>'; }
+}
+const bibEsc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+function bibInline(raw) {
+  const parts = [];
+  const keep = h => { parts.push(h); return "\u0000" + (parts.length - 1) + "\u0000"; };
+  let s = raw.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (m, t, u) => keep(`<a href="${bibEsc(u)}" target="_blank" rel="noopener">${bibEsc(t)}</a>`));
+  s = s.replace(/https?:\/\/[^\s\]]+[^\s\].,;:)]/g, u => keep(`<a href="${bibEsc(u)}" target="_blank" rel="noopener">${bibEsc(u)}</a>`));
+  s = bibEsc(s).replace(/\[([^\]]+)\]/g, (m, t) => /votre|Lieu|Éditeur|JJ mois/.test(t) ? `<span class="todo">[${t}]</span>` : m);
+  return s.replace(/\u0000(\d+)\u0000/g, (m, i) => parts[i]);
+}
+function bibNotes(lines) {
+  let out = "", list = null, para = [];
+  const flushPara = () => { if (para.length) { out += `<p>${para.map(bibInline).join("<br>")}</p>`; para = []; } };
+  const flushList = () => { if (list) { out += `<${list.tag}>${list.items.map(i => `<li>${bibInline(i)}</li>`).join("")}</${list.tag}>`; list = null; } };
+  for (const l of lines) {
+    const ul = l.match(/^\s*[-*]\s+(.*)/), ol = l.match(/^\s*\d+[.)]\s+(.*)/);
+    if (ul || ol) {
+      flushPara();
+      const tag = ul ? "ul" : "ol";
+      if (list && list.tag !== tag) flushList();
+      (list ??= { tag, items: [] }).items.push((ul || ol)[1]);
+    } else if (!l.trim()) { flushPara(); flushList(); }
+    else { flushList(); para.push(l.trim()); }
+  }
+  flushPara(); flushList();
+  return out;
+}
+function bibRender(md) {
+  const root = document.createElement("div");
+  let entry = null;
+  const close = () => {
+    if (!entry) return;
+    const d = document.createElement("div"); d.className = "entry";
+    d.innerHTML = `<p class="ref">${bibInline(entry.ref)}</p>` + (entry.notes.some(l => l.trim()) ? `<div class="notes">${bibNotes(entry.notes)}</div>` : "");
+    root.append(d); entry = null;
+  };
+  for (const l of md.replace(/<!--[\s\S]*?-->/g, "").replace(/\r/g, "").split("\n")) {
+    if (/^# /.test(l)) { close(); const h = document.createElement("h3"); h.textContent = l.slice(2).trim(); root.append(h); }
+    else if (/^## /.test(l)) { close(); entry = { ref: l.slice(3).trim(), notes: [] }; }
+    else if (entry) entry.notes.push(l);
+  }
+  close();
+  return root;
+}
 $("search").addEventListener("input", e => { query = e.target.value; renderNotes(); });
 $("search").addEventListener("keydown", e => { if (e.key === "Escape") { e.target.value = ""; query = ""; renderNotes(); } });
 $("clear").onclick = () => setFilter({ kind:"all" });

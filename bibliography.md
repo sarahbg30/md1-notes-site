@@ -1,5 +1,5 @@
 <!--
-Bibliography of Rotopia, shown on bibliography.html.
+Bibliography of Rotopia, shown on the site under Annexes → Bibliography.
 How to write in this file:
   # Group title          → a section (e.g. Books, Already read, Practical)
   ## Reference           → one reference, in the bibliographic format

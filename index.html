@@ -500,6 +500,13 @@ async function showBib() {
 }
 // « LE GUIN » → « Le Guin », « McKITTRICK » → « McKittrick »
 const bibName = a => a.split(/(\s+|-)/).map(w => w.length > 1 ? w[0] + w.slice(1).toLowerCase() : w).join("").replace(/\b(Mc|De)([a-z])/g, (m, p, c) => p + c.toUpperCase());
+// Tous les noms de famille (en majuscules) avant l'année : « BLEECKER, Julian, FOSTER, Nick… 2022. » → Bleecker, Foster…
+function bibAuthors(ref) {
+  const m = ref.match(/^(.*?),?\s*(?:\b\d{4}|\[[^\]]*\])\./);
+  if (!m) return [];
+  return m[1].split(/,|\s+et\s+|\s+and\s+|\s*&\s*/).map(x => x.replace(/\(.*?\)/g, "").trim())
+    .filter(x => /\p{Lu}{2}/u.test(x) && !/\p{Ll}{2,}\s*$/u.test(x.replace(/^(Mc|De)/, "")) ).map(bibName);
+}
 // Titre court d'une référence : après « ANNÉE. » jusqu'au « : » ou au point suivant
 function bibTitle(ref) {
   const m = ref.match(/(?:\b\d{4}|\[[^\]]*\])\.\s+(.*)/);
@@ -538,9 +545,9 @@ function bibRender(md) {
   const close = () => {
     if (!entry) return;
     const d = document.createElement("details"); d.className = "entry"; d.id = "bib-" + n++;
-    const author = entry.ref.split(/[,(]/)[0].trim();
+    const authors = bibAuthors(entry.ref);
     const title = bibTitle(entry.ref);
-    d.innerHTML = `<summary><span><span class="t">${bibEsc(title)}</span>${author && author !== entry.ref.trim() && !title.startsWith(author) ? ` <span class="a">— ${bibEsc(bibName(author))}</span>` : ""}</span></summary>`
+    d.innerHTML = `<summary><span><span class="t">${bibEsc(title)}</span>${authors.length ? ` <span class="a">— ${bibEsc(authors.join(", "))}</span>` : ""}</span></summary>`
       + `<p class="ref">${bibInline(entry.ref)}</p>` + (entry.notes.some(l => l.trim()) ? `<div class="notes">${bibNotes(entry.notes)}</div>` : "");
     root.append(d); entry = null;
   };

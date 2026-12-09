@@ -103,6 +103,16 @@ Synopsis (GoodReads) : Originally published in 1854, Walden; or, Life in the Woo
 ## BLAST, [s.d.]. Perdus dans les Backrooms avec Feldup et ALT236 [vidéo]. BLAST, Le souffle de l'info. YouTube. Disponible à l'adresse : https://youtu.be/Zw762qyrcLI
 
 ## MICODE, [s.d.]. Le livre qu'on ne pouvait pas ouvrir [vidéo]. YouTube. Disponible à l'adresse : https://youtu.be/x8csw1oU7nk
+The book we couldn't open. We have knowledge and we just don't know how to access it, read it, decrypt it (inaccessibility). They used machine learning and a me…
+
+- Rot that preserves: burnt scrolls made them survive 2000 years
+- Reading traces to recover the truth
+- A library that "went dead": what knowledge survives, and what disappears?
+
+Is the reading true? AI reconstructs letters from very faint/barely perceptible traces. Are we reading the text or partly inventing it?
+Decoding hidden signs in black matter feels close to divination. It sits between science, archaeology and a kind of modern magic.
+
+Hypertopia vs rot: spending a million dollars and AI to recover every last word is the hypertopian dream of Ourednik. Do we have to recover everything? What's the value of what stays unreadable?
 
 # To read
 

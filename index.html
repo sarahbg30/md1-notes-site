@@ -47,7 +47,7 @@ nav li > button:hover { background: var(--hover); }
 .annexes a { display: flex; justify-content: space-between; padding: 3px 6px; margin-left: -6px; color: inherit; text-decoration: none; }
 .annexes a:hover { background: var(--hover); }
 .annexes a[aria-current="true"] { font-weight: 600; }
-.bib-head { display: flex; justify-content: space-between; gap: 16px; margin: 0 0 8px; font-weight: 600; }
+.bib-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin: 0 0 8px; font-weight: 600; }
 .bib-head a { font-weight: 400; font-size: 13px; color: var(--muted); text-decoration: none; }
 .bib-head a:hover { color: var(--fg); }
 #bib h3 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 32px 0 4px; }
@@ -61,8 +61,18 @@ nav li > button:hover { background: var(--hover); }
 #bib a { color: inherit; text-underline-offset: 2px; overflow-wrap: anywhere; }
 #bib .bib-head a { color: var(--muted); }
 #bib .todo { color: var(--muted); }
-#bib-titles a { font-size: 14px; line-height: 1.35; }
-#bib .entry.flash { background: var(--hover); transition: background 1.5s; }
+#bib details.entry > summary { list-style: none; cursor: pointer; display: flex; gap: 8px; padding: 2px 0; }
+#bib details.entry > summary::-webkit-details-marker { display: none; }
+#bib details.entry > summary::before { content: "▸"; color: var(--muted); flex: none; width: 1em; }
+#bib details.entry[open] > summary::before { content: "▾"; }
+#bib details.entry > summary:hover { color: var(--muted); }
+#bib details.entry > summary .t { font-weight: 600; }
+#bib details.entry > summary .a { color: var(--muted); }
+#bib details.entry > .ref, #bib details.entry > .notes { margin-left: 1.5em; }
+#bib details.entry > .ref { margin-top: 6px; font-size: 14px; color: var(--muted); }
+.bib-tools { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; }
+.bib-tools button { all: unset; cursor: pointer; color: var(--muted); }
+.bib-tools button:hover { color: var(--fg); }
 nav button[aria-current="true"] { font-weight: 600; }
 button:focus-visible { outline: 1px solid var(--fg); outline-offset: 1px; }
 nav .n { color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -128,10 +138,7 @@ article img { display: block; max-width: 100%; height: auto; margin: 4px 0; }
     <h2>Annexes</h2>
     <ul class="annexes">
       <li><a href="https://www.figma.com/board/NlmLs0hXhmhTVMLA8lv3Ez/designing-questions?node-id=0-1" target="_blank" rel="noopener">Figma board <span class="n">↗</span></a></li>
-      <li><details class="bib-menu">
-        <summary><span class="name">Bibliography</span></summary>
-        <ul id="bib-titles"><li><a href="#bibliography" id="f-bib">All references</a></li></ul>
-      </details></li>
+      <li><a href="#bibliography" id="f-bib">Bibliography</a></li>
       <li><a href="https://www.are.na/sarah-courtade/designing-questions-md1" target="_blank" rel="noopener">Are.na channel <span class="n">↗</span></a></li>
       <li><details class="diplomas">
         <summary><span class="name">Diplômes</span></summary>
@@ -161,7 +168,7 @@ article img { display: block; max-width: 100%; height: auto; margin: 4px 0; }
     <div class="found" id="found" hidden></div>
     <div class="filter" id="filter" hidden><span id="filter-label"></span><button type="button" id="clear">Show all</button></div>
     <div id="notes"></div>
-    <div id="bib" hidden><p class="bib-head"><span>Bibliography</span><a href="https://www.figma.com/board/NlmLs0hXhmhTVMLA8lv3Ez/designing-questions?node-id=90-1783" target="_blank" rel="noopener">Figma board ↗</a></p><div id="bib-body"></div></div>
+    <div id="bib" hidden><p class="bib-head"><span>Bibliography</span><span class="bib-tools"><button type="button" id="bib-open">Open all</button><button type="button" id="bib-close">Close all</button><a href="https://www.figma.com/board/NlmLs0hXhmhTVMLA8lv3Ez/designing-questions?node-id=90-1783" target="_blank" rel="noopener">Figma board ↗</a></span></p><div id="bib-body"></div></div>
     <div class="status" id="status">Loading…</div>
   </main>
 </div>
@@ -422,7 +429,6 @@ function renderNotes() {
   document.querySelector("main .search").hidden = isBib;
   $("bib").hidden = !isBib;
   $("f-bib").setAttribute("aria-current", isBib ? "true" : "false");
-  if (isBib) document.querySelector(".bib-menu").open = true;
   if (isBib) { $("filter").hidden = true; $("found").hidden = true; showBib(); return; }
   const list = notes.filter(matches).sort((a,b) => b.date.localeCompare(a.date) || a.order - b.order);
   const box = $("notes"); box.replaceChildren();
@@ -464,6 +470,8 @@ function render() { renderMenu(); renderCalendar(); renderNotes(); }
 
 $("f-all").onclick = () => setFilter({ kind:"all" });
 $("f-bib").onclick = e => { e.preventDefault(); setFilter({ kind:"bib" }); };
+$("bib-open").onclick = () => document.querySelectorAll("#bib details.entry").forEach(d => d.open = true);
+$("bib-close").onclick = () => document.querySelectorAll("#bib details.entry").forEach(d => d.open = false);
 
 /* ---------- Bibliographie : bibliography.md, affichée à la place des notes (#bibliography) ---------- */
 function syncHash() {
@@ -480,7 +488,7 @@ if (location.hash === "#bibliography") filter = { kind:"bib" };
 let bibSource = null, bibShown = false;
 const bibReady = fetch("bibliography.md", { cache: "no-store" })
   .then(r => r.ok ? r.text() : null).catch(() => null)
-  .then(t => { bibSource = t; bibMenu(); return t; });
+  .then(t => { bibSource = t; return t; });
 async function showBib() {
   if (bibShown) return;
   const body = $("bib-body");
@@ -490,32 +498,13 @@ async function showBib() {
   body.replaceChildren(bibRender(md));
   bibShown = true;
 }
+// « LE GUIN » → « Le Guin », « McKITTRICK » → « McKittrick »
+const bibName = a => a.split(/(\s+|-)/).map(w => w.length > 1 ? w[0] + w.slice(1).toLowerCase() : w).join("").replace(/\b(Mc|De)([a-z])/g, (m, p, c) => p + c.toUpperCase());
 // Titre court d'une référence : après « ANNÉE. » jusqu'au « : » ou au point suivant
 function bibTitle(ref) {
   const m = ref.match(/(?:\b\d{4}|\[[^\]]*\])\.\s+(.*)/);
   const t = (m ? m[1] : ref).match(/^(.+?)(?:\s:\s|\.\s|\.$|$)/)[1].trim();
   return t.charAt(0).toUpperCase() + t.slice(1);
-}
-function bibEntries(md) {
-  return md.replace(/<!--[\s\S]*?-->/g, "").split("\n").filter(l => /^## /.test(l)).map(l => l.slice(3).trim());
-}
-function bibMenu() {
-  if (!bibSource) return;
-  const ul = $("bib-titles");
-  ul.querySelectorAll("li.t").forEach(li => li.remove());
-  bibEntries(bibSource).forEach((ref, i) => {
-    const li = document.createElement("li"); li.className = "t";
-    const a = document.createElement("a"); a.href = "#bibliography"; a.textContent = bibTitle(ref); a.title = ref;
-    a.onclick = async e => {
-      e.preventDefault();
-      if (filter.kind !== "bib") setFilter({ kind:"bib" }); else setMenu(false);
-      await showBib();
-      const el = $("bib-" + i); if (!el) return;
-      el.scrollIntoView({ block: "start", behavior: "smooth" });
-      el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1200);
-    };
-    li.appendChild(a); ul.appendChild(li);
-  });
 }
 const bibEsc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 function bibInline(raw) {
@@ -548,8 +537,11 @@ function bibRender(md) {
   let entry = null, n = 0;
   const close = () => {
     if (!entry) return;
-    const d = document.createElement("div"); d.className = "entry"; d.id = "bib-" + n++;
-    d.innerHTML = `<p class="ref">${bibInline(entry.ref)}</p>` + (entry.notes.some(l => l.trim()) ? `<div class="notes">${bibNotes(entry.notes)}</div>` : "");
+    const d = document.createElement("details"); d.className = "entry"; d.id = "bib-" + n++;
+    const author = entry.ref.split(/[,(]/)[0].trim();
+    const title = bibTitle(entry.ref);
+    d.innerHTML = `<summary><span><span class="t">${bibEsc(title)}</span>${author && author !== entry.ref.trim() && !title.startsWith(author) ? ` <span class="a">— ${bibEsc(bibName(author))}</span>` : ""}</span></summary>`
+      + `<p class="ref">${bibInline(entry.ref)}</p>` + (entry.notes.some(l => l.trim()) ? `<div class="notes">${bibNotes(entry.notes)}</div>` : "");
     root.append(d); entry = null;
   };
   for (const l of md.replace(/<!--[\s\S]*?-->/g, "").replace(/\r/g, "").split("\n")) {
